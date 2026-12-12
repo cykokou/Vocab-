@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Pathways 4: Unit 4 Green Air Travel 完整詞彙溫習</title>
+  <title>Pathways 4: Unit 4 Green Air Travel 詞彙與閱讀溫習</title>
   <style>
     :root {
       --blue-dark: #1d4ed8;
@@ -63,15 +63,17 @@
       display: flex;
       gap: 8px;
       margin-bottom: 18px;
+      flex-wrap: wrap;
     }
 
     .tab-btn {
       flex: 1;
-      padding: 11px 14px;
+      min-width: 140px;
+      padding: 11px 12px;
       border: 1px solid var(--blue-border);
       background: var(--white);
       color: var(--blue-dark);
-      font-size: 0.95rem;
+      font-size: 0.93rem;
       font-weight: 600;
       border-radius: 10px;
       cursor: pointer;
@@ -187,6 +189,8 @@
       font-size: 0.88rem;
       color: var(--muted);
       margin-bottom: 12px;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
     .question-text {
@@ -293,12 +297,13 @@
   <div class="container">
     <header>
       <h1>Pathways 4: Unit 4 Green Air Travel</h1>
-      <p>A–X 全段落詞彙表（含中文解釋、作答後顯示答案與解析）</p>
+      <p>A–X 全段落詞彙中文解釋、全詞彙測驗與課文理解題</p>
     </header>
 
     <div class="tabs">
       <button class="tab-btn active" data-tab="study">1. 詞彙解釋</button>
       <button class="tab-btn" data-tab="quiz">2. 全詞彙測驗</button>
+      <button class="tab-btn" data-tab="reading">3. 課文理解題</button>
     </div>
 
     <section id="study" class="panel active">
@@ -326,6 +331,25 @@
           <div>
             <button id="next-btn" class="primary-btn hidden">下一題</button>
             <button id="restart-btn" class="primary-btn hidden">再測一次</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="reading" class="panel">
+      <div class="quiz-card">
+        <div class="quiz-meta">
+          <span id="r-progress"></span>
+          <span id="r-score"></span>
+        </div>
+        <div id="r-question-text" class="question-text"></div>
+        <div id="r-options" class="options"></div>
+        <div id="r-feedback" class="feedback"></div>
+        <div class="quiz-actions">
+          <button id="r-shuffle-btn" class="secondary-btn">重新洗牌出題</button>
+          <div>
+            <button id="r-next-btn" class="primary-btn hidden">下一題</button>
+            <button id="r-restart-btn" class="primary-btn hidden">再測一次</button>
           </div>
         </div>
       </div>
@@ -503,6 +527,111 @@
       { sec: "X", word: "hippie", meaning: "嬉皮（泛指反傳統的人）", explain: "常指崇尚自然、反對主流商業規則的人。" }
     ];
 
+    const readingData = [
+      {
+        sec: "A",
+        question: "部分專家估計航空旅行目前佔人類對全球暖化影響的上限比例是多少？",
+        options: ["高達 5%", "高達 15%", "高達 25%", "高達 40%"],
+        answer: 0,
+        explain: "段落 A 指出：Some experts peg air travel as the source of up to 5% of the human contribution to global warming today。"
+      },
+      {
+        sec: "B",
+        question: "瑞典語詞彙「flygskam」最適合翻譯成什麼意思？",
+        options: ["飛行恥辱（flight shame）", "綠色救贖（green salvation）", "空中計程車（aerial taxi）", "常客獎勵（loyalty scheme）"],
+        answer: 0,
+        explain: "段落 B 說明 flygskam 在歐洲開始流行，最適合譯為「flight shame」（飛行恥辱）。"
+      },
+      {
+        sec: "D",
+        question: "法國在七月採納了哪一項針對國內航空旅行的禁令？",
+        options: [
+          "禁止所有火車車程少於 2.5 小時的國內航班",
+          "禁止所有國際長途客機起降",
+          "取消所有國內線機場稅",
+          "要求所有國內航班改用氫燃料"
+        ],
+        answer: 0,
+        explain: "段落 D 提到法國通過禁止所有可乘火車在 2.5 小時內抵達的國內航班。"
+      },
+      {
+        sec: "I",
+        question: "為什麼航空業不能直接依賴粟米、甘蔗等最便宜的農作物來生產 SAF？",
+        options: [
+          "因為會佔用原本急需用於糧食生產的土地和水資源",
+          "因為農作物完全無法轉化成燃料",
+          "因為法律禁止使用植物提煉能源",
+          "因為農作物燃料比煤油污染更重十倍"
+        ],
+        answer: 0,
+        explain: "段落 I 指出若大量佔用糧食所需的土地與水資源，只會以一個環境問題換取另一個環境問題。"
+      },
+      {
+        sec: "J",
+        question: "文中如何形容擴大 SAF 生產規模所面臨的僵局？",
+        options: [
+          "有雞還是有蛋先的兩難（chicken-or-egg dilemma）",
+          "美國西部荒野（Wild West）",
+          "杯水車薪（a drop in the bucket）",
+          "終極目標（holy grail）"
+        ],
+        answer: 0,
+        explain: "段落 J 解釋沒有需求就不會擴大供應，但供應少又令價格昂貴難以刺激需求，因此是 chicken-or-egg dilemma。"
+      },
+      {
+        sec: "K",
+        question: "Rolls-Royce 設計用來配合替代燃料的新一代大型噴射引擎叫什麼名字？",
+        options: ["UltraFan", "Maveric", "Flying-V", "Jet A"],
+        answer: 0,
+        explain: "段落 K 介紹 Rolls-Royce 下一代引擎 UltraFan，專為使用替代燃料（SAF）而設計。"
+      },
+      {
+        sec: "N",
+        question: "Maveric 採用的「翼身融合體設計」（blended wing body design）估計最多能減少多少碳排放？",
+        options: ["高達 40%", "高達 10%", "高達 5%", "高達 90%"],
+        answer: 0,
+        explain: "段落 N 指出相較現今客機，該設計可減少高達 40% 的碳排放，並降低阻力（drag）。"
+      },
+      {
+        sec: "O",
+        question: "Airbus 宣佈研發的氫燃料客機，運作時產生的主要副產品（by-product）是什麼？",
+        options: ["水蒸氣（water vapor）", "二氧化碳", "航空煤油", "硫化物"],
+        answer: 0,
+        explain: "段落 O 寫明氫燃料飛機的主要副產品是水蒸氣（Water vapor）。"
+      },
+      {
+        sec: "Q",
+        question: "所謂「綠氫」（green hydrogen）是如何製造出來的？",
+        options: [
+          "使用潔淨電力將水分解成氫氣和氧氣",
+          "直接從煤炭與石油中提煉",
+          "由粟米與甘蔗發酵製成",
+          "從高空雲層直接收集"
+        ],
+        answer: 0,
+        explain: "段落 Q 說明綠氫是利用潔淨電力把水分解（separate）成氫氣與氧氣。"
+      },
+      {
+        sec: "U",
+        question: "Wisk 行政總裁 Gary Gysin 表示，在正式載客飛行前必須得到哪個機構點頭同意？",
+        options: ["FAA（美國聯邦航空總署）", "NASA", "Airbus", "Rolls-Royce"],
+        answer: 0,
+        explain: "段落 U 指出必須符合極為嚴格的安全標準，直到 FAA（Federal Aviation Administration）點頭同意前都不能飛行。"
+      },
+      {
+        sec: "W–X",
+        question: "加拿大卑詩省的水上飛機公司 Harbour Air 採用了什麼做法實現潔淨電動飛行？",
+        options: [
+          "改裝現有舊機隊，將燃油活塞引擎換成電動馬達並以水力發電供電",
+          "全面改用 13 旋翼無人香蕉黃色飛行器",
+          "改用核能發動機取代煤油",
+          "全面停飛並改由火車接送"
+        ],
+        answer: 0,
+        explain: "段落 W 與 X 說明 Harbour Air 改裝 60 年機齡的機隊，以電動馬達替換燃油引擎，並使用當地可持續水力發電。"
+      }
+    ];
+
     const tabBtns = document.querySelectorAll(".tab-btn");
     const panels = document.querySelectorAll(".panel");
     tabBtns.forEach(btn => {
@@ -567,6 +696,7 @@
       return copy;
     }
 
+    // Tab 2: Full Vocabulary Quiz
     let quizOrder = [];
     let current = 0;
     let score = 0;
@@ -644,11 +774,88 @@
       current++;
       loadQuestion();
     });
-
     restartBtn.addEventListener("click", startQuiz);
     shuffleBtn.addEventListener("click", startQuiz);
-
     startQuiz();
+
+    // Tab 3: Reading Comprehension Quiz
+    let rOrder = [];
+    let rCurrent = 0;
+    let rScore = 0;
+    let rOptionsOrder = [];
+    let rCorrectIdx = 0;
+
+    const rProgressEl = document.getElementById("r-progress");
+    const rScoreEl = document.getElementById("r-score");
+    const rQuestionEl = document.getElementById("r-question-text");
+    const rOptionsEl = document.getElementById("r-options");
+    const rFeedbackEl = document.getElementById("r-feedback");
+    const rNextBtn = document.getElementById("r-next-btn");
+    const rRestartBtn = document.getElementById("r-restart-btn");
+    const rShuffleBtn = document.getElementById("r-shuffle-btn");
+
+    function startReading() {
+      rOrder = shuffle(readingData);
+      rCurrent = 0;
+      rScore = 0;
+      loadReadingQuestion();
+    }
+
+    function loadReadingQuestion() {
+      const item = rOrder[rCurrent];
+      rProgressEl.textContent = `第 ${rCurrent + 1} / ${rOrder.length} 題（段落 ${item.sec}）`;
+      rScoreEl.textContent = `得分：${rScore}`;
+      rQuestionEl.textContent = item.question;
+      rFeedbackEl.className = "feedback";
+      rFeedbackEl.innerHTML = "";
+      rNextBtn.classList.add("hidden");
+      rRestartBtn.classList.add("hidden");
+
+      const indexed = item.options.map((text, idx) => ({ text, isCorrect: idx === item.answer }));
+      rOptionsOrder = shuffle(indexed);
+      rCorrectIdx = rOptionsOrder.findIndex(o => o.isCorrect);
+
+      rOptionsEl.innerHTML = "";
+      rOptionsOrder.forEach((opt, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "option-btn";
+        btn.textContent = `${String.fromCharCode(65 + idx)}. ${opt.text}`;
+        btn.addEventListener("click", () => selectReadingAnswer(idx));
+        rOptionsEl.appendChild(btn);
+      });
+    }
+
+    function selectReadingAnswer(selectedIdx) {
+      const item = rOrder[rCurrent];
+      const buttons = rOptionsEl.querySelectorAll(".option-btn");
+      buttons.forEach(b => (b.disabled = true));
+
+      buttons[rCorrectIdx].classList.add("correct");
+      if (selectedIdx === rCorrectIdx) {
+        rScore++;
+        rScoreEl.textContent = `得分：${rScore}`;
+      } else {
+        buttons[selectedIdx].classList.add("wrong");
+      }
+
+      const answerLabel = `${String.fromCharCode(65 + rCorrectIdx)}. ${rOptionsOrder[rCorrectIdx].text}`;
+      rFeedbackEl.innerHTML = `<strong>正確答案：${answerLabel}</strong><br>解釋：${item.explain}`;
+      rFeedbackEl.classList.add("show");
+
+      if (rCurrent < rOrder.length - 1) {
+        rNextBtn.classList.remove("hidden");
+      } else {
+        rRestartBtn.classList.remove("hidden");
+      }
+    }
+
+    rNextBtn.addEventListener("click", () => {
+      rCurrent++;
+      loadReadingQuestion();
+    });
+    rRestartBtn.addEventListener("click", startReading);
+    rShuffleBtn.addEventListener("click", startReading);
+    startReading();
   </script>
 </body>
 </html>
