@@ -125,10 +125,19 @@
             </svg>
             Shuffle
           </button>
+
+          <button
+            id="toggleDirectionBtn"
+            type="button"
+            class="inline-flex items-center gap-1.5 rounded-xl border border-emerald-200 bg-emerald-50 hover:bg-emerald-100 active:scale-[0.99] px-3.5 py-2 text-sm font-semibold text-emerald-800 transition"
+            title="Swap flashcard front and back languages"
+          >
+            EN → 中文
+          </button>
         </div>
 
         <div id="flashcardCounter" class="text-sm font-semibold text-emerald-700 bg-emerald-50 border border-emerald-100 px-3.5 py-1.5 rounded-xl">
-          1 / 111
+          1 / 124
         </div>
       </div>
 
@@ -141,41 +150,41 @@
           aria-label="Flashcard: click or press Spacebar to flip"
           class="relative w-full min-h-[290px] sm:min-h-[340px] transform-style-3d cursor-pointer select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 rounded-3xl"
         >
-          <!-- Front Face: Chinese Meaning -->
+          <!-- Front Face: English Vocabulary by default -->
           <div class="backface-hidden absolute inset-0 bg-white rounded-3xl border border-slate-200 shadow-md p-6 sm:p-10 flex flex-col justify-between">
             <div class="flex items-center justify-between">
               <span id="cardSectionFront" class="inline-flex items-center px-3 py-1 rounded-xl text-xs font-bold bg-emerald-100 text-emerald-800">
                 Section A
               </span>
-              <span class="text-xs font-medium text-slate-400">Chinese Meaning</span>
+              <span id="cardLabelFront" class="text-xs font-medium text-slate-400">English Vocabulary</span>
             </div>
 
             <div class="my-auto py-6 text-center">
-              <p id="cardChinese" class="text-3xl sm:text-5xl font-bold text-slate-900 leading-snug break-words">
-                航空
+              <p id="cardFrontText" class="text-3xl sm:text-5xl font-bold text-slate-900 leading-snug break-words">
+                aviation
               </p>
             </div>
 
-            <div class="text-center text-xs text-slate-400 font-medium">
-              Click card or press <kbd class="px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200 text-slate-600">Space</kbd> to reveal English
+            <div id="cardHintFront" class="text-center text-xs text-slate-400 font-medium">
+              Click card or press <kbd class="px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200 text-slate-600">Space</kbd> to reveal Chinese
             </div>
           </div>
 
-          <!-- Back Face: English Vocabulary -->
+          <!-- Back Face: Chinese Meaning by default -->
           <div class="backface-hidden rotate-y-180 absolute inset-0 bg-gradient-to-br from-emerald-700 to-teal-800 text-white rounded-3xl shadow-md p-6 sm:p-10 flex flex-col justify-between">
             <div class="flex items-center justify-between">
               <span id="cardSectionBack" class="inline-flex items-center px-3 py-1 rounded-xl text-xs font-bold bg-white/15 text-emerald-50">
                 Section A
               </span>
-              <span class="text-xs font-medium text-emerald-100/80">English Vocabulary</span>
+              <span id="cardLabelBack" class="text-xs font-medium text-emerald-100/80">Chinese Meaning</span>
             </div>
 
             <div class="my-auto py-6 text-center space-y-3">
-              <p id="cardEnglish" class="text-3xl sm:text-5xl font-bold tracking-tight leading-tight break-words">
-                aviation
-              </p>
-              <p id="cardChineseSub" class="text-base sm:text-lg text-emerald-100/90 font-medium">
+              <p id="cardBackText" class="text-3xl sm:text-5xl font-bold tracking-tight leading-tight break-words">
                 航空
+              </p>
+              <p id="cardBackSub" class="text-base sm:text-lg text-emerald-100/90 font-medium">
+                aviation
               </p>
             </div>
 
@@ -410,6 +419,7 @@
       { section: 'K', en: 'humongous', zh: '大幅度' },
       { section: 'K', en: 'ramp-up', zh: '提升' },
       { section: 'K', en: 'next-generation', zh: '下一代' },
+      { section: 'K', en: 'contribution to', zh: '貢獻' },
       { section: 'L', en: 'sightings', zh: '目擊事件' },
       { section: 'L', en: 'intriguing', zh: '引人入勝' },
       { section: 'M', en: 'lend to', zh: '適合於' },
@@ -425,6 +435,7 @@
       { section: 'N', en: 'blended', zh: '混合的' },
       { section: 'N', en: 'employed by', zh: '採用' },
       { section: 'N', en: 'yield', zh: '產生；得出' },
+      { section: 'N', en: 'emissions', zh: '排放' },
       { section: 'N', en: 'compared with', zh: '相比' },
       { section: 'N', en: 'streamlined', zh: '流線型' },
       { section: 'N', en: 'entire', zh: '整個的；全部的' },
@@ -472,12 +483,14 @@
       { section: 'W', en: 'backlash', zh: '強烈反對' },
       { section: 'W', en: 'severely', zh: '嚴重地' },
       { section: 'W', en: 'front', zh: '領域' },
+      { section: 'W', en: 'intriguing', zh: '引人入勝的' },
       { section: 'W', en: 'retrofitting', zh: '改裝' },
-      { section: 'W', en: 'swapping out', zh: '將...替換掉' },
+      { section: 'W', en: 'swapping out', zh: '將…替換掉' },
       { section: 'X', en: 'initial test', zh: '初期測試' },
       { section: 'X', en: 'province', zh: '省' },
+      { section: 'X', en: 'sustainable', zh: '可持續的' },
       { section: 'X', en: 'wild-eyed', zh: '狂熱的' },
-      { section: 'X', en: 'hippie', zh: '嬉皮（泛指反傳統的人）' }
+      { section: 'X', en: 'hippie', zh: '嬉皮 (泛指反傳統的人)' }
     ];
 
     /**
@@ -514,6 +527,7 @@
     // Application state
     const state = {
       mode: 'flashcards',
+      cardDirection: 'en-to-zh',
       deck: VOCAB_DATA.slice(),
       cardIndex: 0,
       isFlipped: false,
@@ -535,13 +549,17 @@
 
     const sectionFilter = document.getElementById('sectionFilter');
     const shuffleFlashcardsBtn = document.getElementById('shuffleFlashcardsBtn');
+    const toggleDirectionBtn = document.getElementById('toggleDirectionBtn');
     const flashcardCounter = document.getElementById('flashcardCounter');
     const flashcardInner = document.getElementById('flashcardInner');
     const cardSectionFront = document.getElementById('cardSectionFront');
     const cardSectionBack = document.getElementById('cardSectionBack');
-    const cardChinese = document.getElementById('cardChinese');
-    const cardEnglish = document.getElementById('cardEnglish');
-    const cardChineseSub = document.getElementById('cardChineseSub');
+    const cardLabelFront = document.getElementById('cardLabelFront');
+    const cardLabelBack = document.getElementById('cardLabelBack');
+    const cardFrontText = document.getElementById('cardFrontText');
+    const cardBackText = document.getElementById('cardBackText');
+    const cardBackSub = document.getElementById('cardBackSub');
+    const cardHintFront = document.getElementById('cardHintFront');
     const prevCardBtn = document.getElementById('prevCardBtn');
     const flipCardBtn = document.getElementById('flipCardBtn');
     const nextCardBtn = document.getElementById('nextCardBtn');
@@ -612,18 +630,26 @@
     }
 
     /**
-     * Render the active flashcard and counter.
+     * Render the active flashcard and counter (defaults to English front -> Chinese back).
      */
     function renderFlashcard() {
       const total = state.deck.length;
       if (total === 0) return;
 
       const current = state.deck[state.cardIndex];
+      const isEnFirst = state.cardDirection === 'en-to-zh';
+
       cardSectionFront.textContent = `Section ${current.section}`;
       cardSectionBack.textContent = `Section ${current.section}`;
-      cardChinese.textContent = current.zh;
-      cardEnglish.textContent = current.en;
-      cardChineseSub.textContent = current.zh;
+      cardLabelFront.textContent = isEnFirst ? 'English Vocabulary' : 'Chinese Meaning';
+      cardLabelBack.textContent = isEnFirst ? 'Chinese Meaning' : 'English Vocabulary';
+      cardFrontText.textContent = isEnFirst ? current.en : current.zh;
+      cardBackText.textContent = isEnFirst ? current.zh : current.en;
+      cardBackSub.textContent = isEnFirst ? current.en : current.zh;
+      cardHintFront.innerHTML = isEnFirst
+        ? 'Click card or press <kbd class="px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200 text-slate-600">Space</kbd> to reveal Chinese'
+        : 'Click card or press <kbd class="px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200 text-slate-600">Space</kbd> to reveal English';
+      toggleDirectionBtn.textContent = isEnFirst ? 'EN → 中文' : '中文 → EN';
       flashcardCounter.textContent = `${state.cardIndex + 1} / ${total}`;
 
       flashcardInner.classList.toggle('is-flipped', state.isFlipped);
@@ -848,6 +874,12 @@
     shuffleFlashcardsBtn.addEventListener('click', () => {
       state.deck = shuffleArray(state.deck);
       state.cardIndex = 0;
+      state.isFlipped = false;
+      renderFlashcard();
+    });
+
+    toggleDirectionBtn.addEventListener('click', () => {
+      state.cardDirection = state.cardDirection === 'en-to-zh' ? 'zh-to-en' : 'en-to-zh';
       state.isFlipped = false;
       renderFlashcard();
     });
