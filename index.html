@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pathways 4: Unit 4 Green Air Travel 完整詞彙溫習</title>
+  <style>
+    :root {
+      --blue-dark: #1d4ed8;
+      --blue-main: #2563eb;
+      --blue-soft: #eff6ff;
+      --blue-border: #bfdbfe;
+      --white: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --ok-bg: #ecfdf5;
+      --ok-border: #10b981;
+      --ok-text: #065f46;
+      --err-bg: #fef2f2;
+      --err-border: #ef4444;
+      --err-text: #991b1b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background: var(--blue-soft);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 24px 16px 48px;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    header {
+      background: var(--blue-main);
+      color: var(--white);
+      padding: 22px 24px;
+      border-radius: 12px;
+      margin-bottom: 18px;
+    }
+
+    header h1 {
+      font-size: 1.35rem;
+      font-weight: 700;
+    }
+
+    header p {
+      font-size: 0.92rem;
+      opacity: 0.92;
+      margin-top: 4px;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .tab-btn {
+      flex: 1;
+      padding: 11px 14px;
+      border: 1px solid var(--blue-border);
+      background: var(--white);
+      color: var(--blue-dark);
+      font-size: 0.95rem;
+      font-weight: 600;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--blue-main);
+      color: var(--white);
+      border-color: var(--blue-main);
+    }
+
+    .panel {
+      display: none;
+    }
+
+    .panel.active {
+      display: block;
+    }
+
+    .controls {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .search-box,
+    .sec-select {
+      padding: 10px 14px;
+      border: 1px solid var(--blue-border);
+      border-radius: 10px;
+      background: var(--white);
+      color: var(--text);
+      font-size: 0.94rem;
+    }
+
+    .search-box {
+      flex: 1;
+      min-width: 200px;
+    }
+
+    .count-note {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .vocab-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .vocab-card {
+      background: var(--white);
+      border: 1px solid var(--blue-border);
+      border-radius: 10px;
+      padding: 13px 16px;
+    }
+
+    .vocab-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .word-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--blue-dark);
+      background: var(--blue-soft);
+      border: 1px solid var(--blue-border);
+      border-radius: 6px;
+      padding: 1px 7px;
+    }
+
+    .word {
+      font-size: 1.03rem;
+      font-weight: 700;
+      color: var(--blue-dark);
+    }
+
+    .meaning {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .explain {
+      margin-top: 5px;
+      font-size: 0.89rem;
+      color: var(--muted);
+    }
+
+    .quiz-card {
+      background: var(--white);
+      border: 1px solid var(--blue-border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    .quiz-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .question-text {
+      font-size: 1.04rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .options {
+      display: grid;
+      gap: 10px;
+    }
+
+    .option-btn {
+      text-align: left;
+      padding: 12px 14px;
+      border: 1px solid var(--blue-border);
+      border-radius: 9px;
+      background: var(--white);
+      color: var(--text);
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      background: var(--blue-soft);
+      border-color: var(--blue-main);
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-btn.correct {
+      background: var(--ok-bg);
+      border-color: var(--ok-border);
+      color: var(--ok-text);
+      font-weight: 600;
+    }
+
+    .option-btn.wrong {
+      background: var(--err-bg);
+      border-color: var(--err-border);
+      color: var(--err-text);
+    }
+
+    .feedback {
+      display: none;
+      margin-top: 16px;
+      padding: 14px;
+      border-radius: 9px;
+      background: var(--blue-soft);
+      border: 1px solid var(--blue-border);
+      font-size: 0.93rem;
+    }
+
+    .feedback.show {
+      display: block;
+    }
+
+    .feedback strong {
+      color: var(--blue-dark);
+    }
+
+    .quiz-actions {
+      margin-top: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .primary-btn,
+    .secondary-btn {
+      padding: 10px 16px;
+      border-radius: 9px;
+      font-size: 0.93rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .primary-btn {
+      background: var(--blue-main);
+      color: var(--white);
+      border: none;
+    }
+
+    .primary-btn:hover {
+      background: var(--blue-dark);
+    }
+
+    .secondary-btn {
+      background: var(--white);
+      color: var(--blue-dark);
+      border: 1px solid var(--blue-border);
+    }
+
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Pathways 4: Unit 4 Green Air Travel</h1>
+      <p>A–X 全段落詞彙表（含中文解釋、作答後顯示答案與解析）</p>
+    </header>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="study">1. 詞彙解釋</button>
+      <button class="tab-btn" data-tab="quiz">2. 全詞彙測驗</button>
+    </div>
+
+    <section id="study" class="panel active">
+      <div class="controls">
+        <input id="search" class="search-box" type="text" placeholder="搜尋英文詞彙或中文解釋...">
+        <select id="sec-filter" class="sec-select">
+          <option value="ALL">全部段落 (A–X)</option>
+        </select>
+      </div>
+      <div id="count-note" class="count-note"></div>
+      <div id="vocab-list" class="vocab-list"></div>
+    </section>
+
+    <section id="quiz" class="panel">
+      <div class="quiz-card">
+        <div class="quiz-meta">
+          <span id="progress"></span>
+          <span id="score"></span>
+        </div>
+        <div id="question-text" class="question-text"></div>
+        <div id="options" class="options"></div>
+        <div id="feedback" class="feedback"></div>
+        <div class="quiz-actions">
+          <button id="shuffle-btn" class="secondary-btn">重新洗牌出題</button>
+          <div>
+            <button id="next-btn" class="primary-btn hidden">下一題</button>
+            <button id="restart-btn" class="primary-btn hidden">再測一次</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const vocabData = [
+      // Section A
+      { sec: "A", word: "aviation", meaning: "航空", explain: "指飛行器與航空運輸相關產業，如 aviation industry（航空業）。" },
+      { sec: "A", word: "reinvent", meaning: "徹底改造", explain: "大幅革新既有模式或設計，使產業變得更環保或更有效率。" },
+      { sec: "A", word: "alongside", meaning: "在……旁邊", explain: "位於某物側面或與之並列，文中指身旁的雲層（clouds alongside）。" },
+      { sec: "A", word: "begrudge", meaning: "妒忌；抱怨", explain: "對別人享有的樂趣或好處感到不滿或眼紅。" },
+      { sec: "A", word: "peg something as", meaning: "將……認定為", explain: "把某事物歸類或估計為某個來源、角色或比例。" },
+      { sec: "A", word: "contribution to", meaning: "貢獻（造成……的因素）", explain: "對某結果所起的作用或佔比，文中指對全球暖化的人為影響。" },
+
+      // Section B
+      { sec: "B", word: "freight", meaning: "貨運", explain: "以飛機或其他交通工具運送貨物，與 passenger（客運）相對。" },
+      { sec: "B", word: "urging", meaning: "敦促（呼籲）", explain: "積極勸說或呼籲人們採取某種行動。" },
+      { sec: "B", word: "campaign", meaning: "運動", explain: "為推動特定社會或環保目標而發起的有組織行動。" },
+      { sec: "B", word: "caught on", meaning: "開始流行", explain: "新詞彙、觀念或風潮逐漸受到大眾接受並普及。" },
+
+      // Section C
+      { sec: "C", word: "worse for", meaning: "是比……更危害", explain: "對某人或某事物的健康與狀況造成更嚴重的負面影響。" },
+      { sec: "C", word: "emergency", meaning: "緊急", explain: "需要立即應對的危急狀態，如 climate emergency（氣候緊急狀態）。" },
+
+      // Section D
+      { sec: "D", word: "adopted", meaning: "採納", explain: "正式通過並開始實施某項政策、法規或禁令。" },
+      { sec: "D", word: "domestic", meaning: "國內", explain: "發生在單一國家境內的，如 domestic air trips（國內航班）。" },
+      { sec: "D", word: "committee", meaning: "委員會", explain: "負責研究特定議題並提出建議的官方或專業小組。" },
+      { sec: "D", word: "jolted", meaning: "使震驚", explain: "突然帶來強烈衝擊，使人感到意外或不安。" },
+      { sec: "D", word: "elite", meaning: "精英", explain: "在某領域中地位、財富或資源最頂尖的少數群體。" },
+      { sec: "D", word: "proposing", meaning: "提議", explain: "正式提出計劃、方案或規則供討論決定。" },
+      { sec: "D", word: "incentivize", meaning: "激勵", explain: "透過里程數或獎勵計劃鼓勵人們更頻繁地做某事。" },
+      { sec: "D", word: "excessive", meaning: "過度", explain: "超過合理或必要限度的數量或行為。" },
+
+      // Section E
+      { sec: "E", word: "contend", meaning: "主張", explain: "在討論或辯論中明確提出並堅持某項觀點。" },
+
+      // Section F
+      { sec: "F", word: "essential", meaning: "至關重要", explain: "不可或缺、極具關鍵價值的。" },
+      { sec: "F", word: "emissions", meaning: "排放", explain: "釋放到大氣中的氣體或物質，特別指溫室氣體與碳排放。" },
+      { sec: "F", word: "decarbonizing", meaning: "無碳化", explain: "降低並消除產業活動中的二氧化碳排放。" },
+      { sec: "F", word: "preventing", meaning: "阻止", explain: "設法讓某件事不發生，文中指並非阻止人們旅行。" },
+      { sec: "F", word: "sustainability", meaning: "永續發展策", explain: "兼顧經濟發展與環境保護、能長期維持的策略方向。" },
+      { sec: "F", word: "foundational", meaning: "基本的", explain: "構成整體立場或制度根基的核心信念。" },
+
+      // Section G
+      { sec: "G", word: "potential", meaning: "潛在", explain: "有可能發展出來但尚未完全實現的。" },
+      { sec: "G", word: "salvation", meaning: "救助（途徑）", explain: "擺脫危機或解決嚴重問題的出路。" },
+      { sec: "G", word: "gravel", meaning: "礫石", explain: "由小石塊鋪成的粗糙路面，如 gravel road（碎石路）。" },
+      { sec: "G", word: "hulk (hulking)", meaning: "龐大的", explain: "體積非常巨大的建築物或物體。" },
+      { sec: "G", word: "complex", meaning: "綜合大樓；建築群", explain: "由多棟設施組成的連片廠區或建築群。" },
+      { sec: "G", word: "lanky", meaning: "瘦長", explain: "形容人身材高挑且偏瘦。" },
+      { sec: "G", word: "sustainable", meaning: "可持續的", explain: "能長期使用且較不傷害環境與資源的。" },
+      { sec: "G", word: "fuel", meaning: "燃料", explain: "燃燒或反應以產生動力的能源物質。" },
+
+      // Section H
+      { sec: "H", word: "standard", meaning: "標準的", explain: "作為業界常規基準使用的，如標準航空煤油 Jet A。" },
+
+      // Section I
+      { sec: "I", word: "blended with", meaning: "混合使用", explain: "將兩種燃料或材料按比例混在一起使用。" },
+      { sec: "I", word: "cast as", meaning: "被視為", explain: "被外界定位、描繪或看作某種角色。" },
+      { sec: "I", word: "shrinking", meaning: "縮小", explain: "使規模或數量變小，如縮小航空業碳足跡。" },
+      { sec: "I", word: "a drop in the bucket", meaning: "杯水車薪", explain: "比喻數量極少，相較總需求微不足道。" },
+      { sec: "I", word: "rely on", meaning: "依賴", explain: "仰賴特定原料、方法或來源來維持運作。" },
+      { sec: "I", word: "conversion", meaning: "轉變；轉化", explain: "將廢棄物或農作物加工轉換為可用燃料的過程。" },
+
+      // Section J
+      { sec: "J", word: "proponents", meaning: "支持者", explain: "積極贊成並推廣某項技術或政策的人。" },
+      { sec: "J", word: "precipitously", meaning: "急劇", explain: "短時間內大幅度且迅速地下降或變動。" },
+      { sec: "J", word: "competitive", meaning: "競爭力", explain: "在價格或效能上能與現有產品（如煤油）抗衡。" },
+      { sec: "J", word: "chicken-or-egg", meaning: "有雞還是有蛋先", explain: "形容兩件事互為因果、彼此牽制的循環關係。" },
+      { sec: "J", word: "dilemma", meaning: "左右為難", explain: "面臨兩難局面而難以突破的處境。" },
+      { sec: "J", word: "costly", meaning: "昂貴", explain: "花費高昂、成本偏高。" },
+      { sec: "J", word: "account for", meaning: "佔（某比例／數量）", explain: "在整體總量中佔有特定份額或百分比。" },
+
+      // Section K
+      { sec: "K", word: "humongous", meaning: "大幅度", explain: "規模、數量或增幅極為龐大。" },
+      { sec: "K", word: "ramp-up", meaning: "提升", explain: "加快腳步擴大產量、供應或投入規模。" },
+      { sec: "K", word: "next-generation", meaning: "下一代", explain: "採用更新技術設計的新世代產品或引擎。" },
+
+      // Section L
+      { sec: "L", word: "sightings", meaning: "目擊事件", explain: "親眼看見罕見事物或飛行器的紀錄。" },
+      { sec: "L", word: "intriguing", meaning: "引人入勝", explain: "非常有趣、能引起強烈好奇心的。" },
+
+      // Section M
+      { sec: "M", word: "lend to (lend itself to)", meaning: "適合於", explain: "本身條件或特性容易配合某種變化或用途。" },
+      { sec: "M", word: "disruption", meaning: "顛覆", explain: "打破既有秩序並徹底改變產業運作方式。" },
+      { sec: "M", word: "upend", meaning: "推翻", explain: "完全翻轉傳統觀念或既有格局。" },
+      { sec: "M", word: "conventional", meaning: "常規", explain: "長期以來沿用的傳統做法或觀念。" },
+      { sec: "M", word: "weather", meaning: "經受", explain: "作動詞用，指熬過嚴格測試或漫長考驗。" },
+      { sec: "M", word: "gauntlet", meaning: "嚴苛的", explain: "文中指一連串極具挑戰性且嚴格的考驗關卡。" },
+      { sec: "M", word: "involved in", meaning: "涉及", explain: "參與其中或成為某流程的一部分。" },
+      { sec: "M", word: "certification", meaning: "認證", explain: "官方機構確認飛機符合安全規範的正式核准。" },
+      { sec: "M", word: "commercial", meaning: "商業", explain: "正式投入載客收費營運的商業用途。" },
+
+      // Section N
+      { sec: "N", word: "so-called", meaning: "所謂的", explain: "用來引出某項技術或概念的特定名稱。" },
+      { sec: "N", word: "blended", meaning: "混合的", explain: "將機翼與機身平滑融合在一起的結構。" },
+      { sec: "N", word: "employed by", meaning: "採用", explain: "被某項設計、團隊或專案實際運用的方法。" },
+      { sec: "N", word: "yield", meaning: "產生；得出", explain: "帶來特定成果，如減少高達 40% 的碳排放。" },
+      { sec: "N", word: "compared with", meaning: "相比", explain: "與現有機型或基準放在一起對照。" },
+      { sec: "N", word: "streamlined", meaning: "流線型", explain: "外型順滑以降低空氣阻力並提升飛行效率。" },
+      { sec: "N", word: "entire", meaning: "整個的；全部的", explain: "涵蓋機體整體而不僅是局部機翼。" },
+      { sec: "N", word: "functions", meaning: "運作", explain: "作動詞用，指發揮某種結構功能或作用。" },
+      { sec: "N", word: "drag", meaning: "阻力", explain: "空氣對飛行中的飛機產生的向後阻礙力。" },
+      { sec: "N", word: "principles", meaning: "原理", explain: "支撐飛機設計與運作的基本科學規律。" },
+      { sec: "N", word: "boomerang", meaning: "迴力鏢", explain: "呈 V 字彎曲外型的投擲器具，用來比喻 Flying-V 機型。" },
+
+      // Section O
+      { sec: "O", word: "major stir", meaning: "巨大的轟動", explain: "在業界引起熱烈討論與高度關注的消息。" },
+      { sec: "O", word: "stunning", meaning: "令人驚嘆", explain: "表現出眾到讓人印象深刻、驚訝不已。" },
+      { sec: "O", word: "variant", meaning: "變體；變種", explain: "基於同一原型設計延伸出來的改良型號。" },
+      { sec: "O", word: "operate on", meaning: "靠……運作", explain: "以某種燃料或能源作為動力來源運行。" },
+      { sec: "O", word: "by-product", meaning: "副產品", explain: "運作過程中順帶生成的產物，如水蒸氣。" },
+
+      // Section P
+      { sec: "P", word: "Just as it matters", meaning: "關鍵在於", explain: "強調某條件與前述情況同樣具有決定性影響。" },
+      { sec: "P", word: "approach", meaning: "方案", explain: "處理或解決問題所採取的具體方法。" },
+      { sec: "P", word: "begs the question", meaning: "引出疑問", explain: "使人自然而然進一步追問背後的關鍵問題。" },
+
+      // Section Q
+      { sec: "Q", word: "hydrogen", meaning: "氫氣", explain: "可作為零碳排航空燃料使用的氣體元素。" },
+      { sec: "Q", word: "fossil fuels", meaning: "化石燃料", explain: "煤、石油與天然氣等會產生碳排放的傳統能源。" },
+      { sec: "Q", word: "separate", meaning: "分解", explain: "用電力將水拆解成氫氣與氧氣的過程。" },
+      { sec: "Q", word: "holy grail", meaning: "終極目標", explain: "眾人長期追求、最理想卻極難達成的成果。" },
+      { sec: "Q", word: "Advocates", meaning: "支持者", explain: "公開提倡並推動某項技術或理念的人。" },
+      { sec: "Q", word: "scaling up", meaning: "擴大規模", explain: "將小規模技術提升至大規模量產與應用。" },
+
+      // Section R
+      { sec: "R", word: "stubby", meaning: "短小粗壯", explain: "形容機身外形偏短且寬厚。" },
+      { sec: "R", word: "aerial", meaning: "空中的", explain: "在空中飛行或與航空相關的。" },
+      { sec: "R", word: "whirls around", meaning: "快速旋轉", explain: "指多組旋翼高速轉動產生升力。" },
+      { sec: "R", word: "pilot", meaning: "機師", explain: "負責駕駛飛機的人員（亦可作動詞解作駕駛）。" },
+
+      // Section S
+      { sec: "S", word: "oddity", meaning: "稀奇事物", explain: "目前少見、讓人覺得新奇特別的存在。" },
+      { sec: "S", word: "commonplace", meaning: "普通的", explain: "在日常生活中隨處可見、習以為常的。" },
+      { sec: "S", word: "evangelist", meaning: "積極倡導者", explain: "充滿熱情地向大眾推廣新科技或新產業的人。" },
+      { sec: "S", word: "puts it", meaning: "所說那樣", explain: "用來引述某人表達觀點的說法或比喻。" },
+
+      // Section T
+      { sec: "T", word: "aspiring", meaning: "抱負的", explain: "有野心並積極爭取在某領域取得成功的。" },
+      { sec: "T", word: "entrants", meaning: "新成員", explain: "剛加入某個新興市場或產業的新進業者。" },
+      { sec: "T", word: "major chops", meaning: "雄厚的實力", explain: "具備扎實的技術背景、經驗或資金後盾。" },
+      { sec: "T", word: "start-up", meaning: "創辦", explain: "指新創立的公司（新創企業）或創立過程。" },
+      { sec: "T", word: "vision", meaning: "願景", explain: "對未來發展圖景與長期目標的構想。" },
+      { sec: "T", word: "affordable", meaning: "負擔得起", explain: "價格合理，一般消費者也能輕鬆支付。" },
+      { sec: "T", word: "to boot", meaning: "此外", explain: "置於句末，用來補充額外的好處或特點。" },
+
+      // Section U
+      { sec: "U", word: "hangar", meaning: "飛機庫", explain: "用來停放、檢修與測試飛機的大型建築。" },
+      { sec: "U", word: "incredibly stringent", meaning: "極為嚴格", explain: "安全規範與審查門檻非常高。" },
+      { sec: "U", word: "says so", meaning: "點頭同意", explain: "正式表態核准或允許某項行動進行。" },
+
+      // Section V
+      { sec: "V", word: "take off", meaning: "蓬勃發展", explain: "除了飛機起飛外，也指產業開始迅速起飛成長。" },
+      { sec: "V", word: "up in the air", meaning: "尚未確定的", explain: "事情尚未定案，時間表或結果仍有變數。" },
+      { sec: "V", word: "shuttle", meaning: "往返穿梭", explain: "在機場與垂直起降場之間定期接送乘客。" },
+      { sec: "V", word: "landing pad", meaning: "停機坪", explain: "供垂直起降飛行器起飛與降落的平台。" },
+      { sec: "V", word: "suburb", meaning: "郊區", explain: "位於大城市市中心外圍的住宅與商業區。" },
+
+      // Section W
+      { sec: "W", word: "backlash", meaning: "強烈反對", explain: "公眾對新事物或政策產生的激烈抵制反應。" },
+      { sec: "W", word: "severely", meaning: "嚴重地", explain: "程度很深地受到電池重量與容量限制。" },
+      { sec: "W", word: "front", meaning: "領域", explain: "發展或競爭正在進行的另一個戰線或方向。" },
+      { sec: "W", word: "retrofitting", meaning: "改裝", explain: "替現有機隊更換新馬達或升級內部系統。" },
+      { sec: "W", word: "swapping out", meaning: "將……替換掉", explain: "拆下舊式燃油引擎並換上電動馬達。" },
+
+      // Section X
+      { sec: "X", word: "initial test", meaning: "初期測試", explain: "正式投入營運前進行的第一階段試飛驗證。" },
+      { sec: "X", word: "province", meaning: "省", explain: "加拿大的行政區劃單位，如卑詩省。" },
+      { sec: "X", word: "wild-eyed", meaning: "狂熱的", explain: "形容對某種理念極度激進或過於理想化。" },
+      { sec: "X", word: "hippie", meaning: "嬉皮（泛指反傳統的人）", explain: "常指崇尚自然、反對主流商業規則的人。" }
+    ];
+
+    const tabBtns = document.querySelectorAll(".tab-btn");
+    const panels = document.querySelectorAll(".panel");
+    tabBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        tabBtns.forEach(b => b.classList.remove("active"));
+        panels.forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    const secFilter = document.getElementById("sec-filter");
+    const uniqueSecs = [...new Set(vocabData.map(v => v.sec))];
+    uniqueSecs.forEach(sec => {
+      const opt = document.createElement("option");
+      opt.value = sec;
+      opt.textContent = `段落 ${sec}`;
+      secFilter.appendChild(opt);
+    });
+
+    const vocabList = document.getElementById("vocab-list");
+    const searchInput = document.getElementById("search");
+    const countNote = document.getElementById("count-note");
+
+    function renderVocab() {
+      const q = searchInput.value.trim().toLowerCase();
+      const sec = secFilter.value;
+      const filtered = vocabData.filter(item => {
+        const matchSec = sec === "ALL" || item.sec === sec;
+        const matchText =
+          !q ||
+          item.word.toLowerCase().includes(q) ||
+          item.meaning.includes(q) ||
+          item.explain.includes(q);
+        return matchSec && matchText;
+      });
+      countNote.textContent = `目前顯示 ${filtered.length} / ${vocabData.length} 個詞彙`;
+      vocabList.innerHTML = filtered.map(item => `
+        <div class="vocab-card">
+          <div class="vocab-top">
+            <div class="word-wrap">
+              <span class="badge">${item.sec}</span>
+              <span class="word">${item.word}</span>
+            </div>
+            <span class="meaning">${item.meaning}</span>
+          </div>
+          <div class="explain">${item.explain}</div>
+        </div>
+      `).join("");
+    }
+
+    searchInput.addEventListener("input", renderVocab);
+    secFilter.addEventListener("change", renderVocab);
+    renderVocab();
+
+    function shuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    let quizOrder = [];
+    let current = 0;
+    let score = 0;
+    let currentOptions = [];
+    let correctIndex = 0;
+
+    const progressEl = document.getElementById("progress");
+    const scoreEl = document.getElementById("score");
+    const questionEl = document.getElementById("question-text");
+    const optionsEl = document.getElementById("options");
+    const feedbackEl = document.getElementById("feedback");
+    const nextBtn = document.getElementById("next-btn");
+    const restartBtn = document.getElementById("restart-btn");
+    const shuffleBtn = document.getElementById("shuffle-btn");
+
+    function startQuiz() {
+      quizOrder = shuffle(vocabData);
+      current = 0;
+      score = 0;
+      loadQuestion();
+    }
+
+    function loadQuestion() {
+      const item = quizOrder[current];
+      progressEl.textContent = `第 ${current + 1} / ${quizOrder.length} 題（段落 ${item.sec}）`;
+      scoreEl.textContent = `得分：${score}`;
+      questionEl.textContent = `「${item.word}」的中文意思是什麼？`;
+      feedbackEl.className = "feedback";
+      feedbackEl.innerHTML = "";
+      nextBtn.classList.add("hidden");
+      restartBtn.classList.add("hidden");
+
+      const distractors = shuffle(
+        vocabData.filter(v => v.word !== item.word && v.meaning !== item.meaning)
+      ).slice(0, 3);
+
+      currentOptions = shuffle([item, ...distractors]);
+      correctIndex = currentOptions.findIndex(opt => opt.word === item.word);
+
+      optionsEl.innerHTML = "";
+      currentOptions.forEach((opt, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "option-btn";
+        btn.textContent = `${String.fromCharCode(65 + idx)}. ${opt.meaning}`;
+        btn.addEventListener("click", () => selectAnswer(idx));
+        optionsEl.appendChild(btn);
+      });
+    }
+
+    function selectAnswer(selectedIdx) {
+      const item = quizOrder[current];
+      const buttons = optionsEl.querySelectorAll(".option-btn");
+      buttons.forEach(b => (b.disabled = true));
+
+      buttons[correctIndex].classList.add("correct");
+      if (selectedIdx === correctIndex) {
+        score++;
+        scoreEl.textContent = `得分：${score}`;
+      } else {
+        buttons[selectedIdx].classList.add("wrong");
+      }
+
+      const answerLabel = `${String.fromCharCode(65 + correctIndex)}. ${item.meaning}`;
+      feedbackEl.innerHTML = `<strong>正確答案：${answerLabel}</strong><br>解釋：${item.explain}`;
+      feedbackEl.classList.add("show");
+
+      if (current < quizOrder.length - 1) {
+        nextBtn.classList.remove("hidden");
+      } else {
+        restartBtn.classList.remove("hidden");
+      }
+    }
+
+    nextBtn.addEventListener("click", () => {
+      current++;
+      loadQuestion();
+    });
+
+    restartBtn.addEventListener("click", startQuiz);
+    shuffleBtn.addEventListener("click", startQuiz);
+
+    startQuiz();
+  </script>
+</body>
+</html>
